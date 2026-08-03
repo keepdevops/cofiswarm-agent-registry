@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/keepdevops/cofiswarm-agent-registry/internal/xdgpath"
 	"context"
 	"flag"
 	"log"
@@ -40,14 +41,14 @@ func main() {
 		if v := os.Getenv("COFISWARM_SWARM_CONFIG"); v != "" {
 			*swarm = v
 		} else {
-			*swarm = "/etc/cofiswarm/config/swarm-config.json"
+			*swarm = xdgpath.Config("config", "swarm-config.json")
 		}
 	}
 	if *overrides == "" {
 		if v := os.Getenv("COFISWARM_AGENT_REGISTRY_STATE"); v != "" {
 			*overrides = v
 		} else {
-			*overrides = "/var/lib/cofiswarm/agent-registry/overrides.json"
+			*overrides = xdgpath.State("agent-registry", "overrides.json")
 		}
 	}
 	store, err := roster.New(*swarm, *overrides)
