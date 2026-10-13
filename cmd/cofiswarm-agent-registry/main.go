@@ -1,7 +1,6 @@
 package main
 
 import (
-	"github.com/keepdevops/cofiswarm-agent-registry/internal/xdgpath"
 	"context"
 	"flag"
 	"log"
@@ -13,6 +12,7 @@ import (
 
 	"github.com/keepdevops/cofiswarm-agent-registry/internal/httpapi"
 	"github.com/keepdevops/cofiswarm-agent-registry/internal/roster"
+	"github.com/keepdevops/cofiswarm-agent-registry/internal/xdgpath"
 	"github.com/keepdevops/cofiswarm-observer-sdk/pkg/buspresence"
 )
 
