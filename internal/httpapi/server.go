@@ -103,4 +103,3 @@ func (s *Server) handleModeSub(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "GET or PUT", http.StatusMethodNotAllowed)
 	}
 }
-

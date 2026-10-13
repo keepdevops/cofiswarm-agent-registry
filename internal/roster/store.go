@@ -8,19 +8,19 @@ import (
 )
 
 type Agent struct {
-	Name              string   `json:"name"`
-	Port              int      `json:"port"`
-	Engine            string   `json:"engine"`
-	Description       string   `json:"description,omitempty"`
-	Backend           string   `json:"backend,omitempty"`
-	Model             string   `json:"model,omitempty"`
-	DraftModel        string   `json:"draft_model,omitempty"`
-	DraftMax          int      `json:"draft_max,omitempty"`
-	InferenceBackend  string   `json:"inference_backend,omitempty"`
-	SystemPrompt      string   `json:"system_prompt,omitempty"`
-	ServerGroup       string   `json:"server_group,omitempty"`
-	MaxTokens         int      `json:"max_tokens,omitempty"`
-	Tags              []string `json:"tags,omitempty"`
+	Name             string   `json:"name"`
+	Port             int      `json:"port"`
+	Engine           string   `json:"engine"`
+	Description      string   `json:"description,omitempty"`
+	Backend          string   `json:"backend,omitempty"`
+	Model            string   `json:"model,omitempty"`
+	DraftModel       string   `json:"draft_model,omitempty"`
+	DraftMax         int      `json:"draft_max,omitempty"`
+	InferenceBackend string   `json:"inference_backend,omitempty"`
+	SystemPrompt     string   `json:"system_prompt,omitempty"`
+	ServerGroup      string   `json:"server_group,omitempty"`
+	MaxTokens        int      `json:"max_tokens,omitempty"`
+	Tags             []string `json:"tags,omitempty"`
 	// Long-context + KV-memory tuning (consumed by cofiswarm-launcher at spawn).
 	Context       int      `json:"context,omitempty"`
 	CtxCap        int      `json:"ctx_cap,omitempty"`
@@ -41,8 +41,8 @@ type Agent struct {
 }
 
 type SwarmDoc struct {
-	Agents      []Agent                `json:"agents"`
-	Coordinator map[string]any         `json:"coordinator"`
+	Agents      []Agent        `json:"agents"`
+	Coordinator map[string]any `json:"coordinator"`
 }
 
 type Store struct {
@@ -169,7 +169,6 @@ func (s *Store) AgentNames() []string {
 	}
 	return out
 }
-
 
 func (s *Store) HasAgent(name string) bool {
 	for _, a := range s.Agents() {

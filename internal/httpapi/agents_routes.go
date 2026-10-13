@@ -80,9 +80,10 @@ func (s *Server) handleAgents(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleAgentSub serves /api/agents/{name}[/prompt]:
-//   GET    /api/agents/{name}         -> full agent record (404 if unknown)
-//   DELETE /api/agents/{name}         -> remove agent (404 if unknown)
-//   PUT    /api/agents/{name}/prompt  -> override + persist the system prompt
+//
+//	GET    /api/agents/{name}         -> full agent record (404 if unknown)
+//	DELETE /api/agents/{name}         -> remove agent (404 if unknown)
+//	PUT    /api/agents/{name}/prompt  -> override + persist the system prompt
 func (s *Server) handleAgentSub(w http.ResponseWriter, r *http.Request) {
 	cors(w)
 	path := strings.TrimPrefix(r.URL.Path, "/api/agents/")
