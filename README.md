@@ -24,12 +24,17 @@ Default listen: `:8012`.
 
 ```bash
 make build
-./bin/cofiswarm-agent-registry -swarm-config /etc/cofiswarm/config/swarm-config.json
+./bin/cofiswarm-agent-registry    # roster: $XDG_CONFIG_HOME/cofiswarm/config/swarm-config.json, or -swarm-config <path>
 ```
 
-## FHS
+## Paths (XDG)
 
 | Path | Purpose |
 |------|---------|
-| `/etc/cofiswarm/config/swarm-config.json` | roster source (read) |
-| `/var/lib/cofiswarm/agent-registry/overrides.json` | mode roster overrides |
+| `$XDG_CONFIG_HOME/cofiswarm/config/swarm-config.json` | roster source (read) |
+| `$XDG_DATA_HOME/cofiswarm/agent-registry/overrides.json` | mode roster overrides |
+
+Unset, the XDG vars default to `~/.config`, `~/.local/share` and `~/.local/state`.
+The deployed stack points them at `~/cofiswarm/fhs` (`cofiswarm-deploy/scripts/stack-up.sh`);
+tests point them at `test/standalone/` (`test/scripts/env.sh`).
+
