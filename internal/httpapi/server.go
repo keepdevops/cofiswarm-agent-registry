@@ -2,18 +2,24 @@ package httpapi
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
 	"strings"
 
+	"github.com/keepdevops/cofiswarm-agent-registry/internal/agenthealth"
 	"github.com/keepdevops/cofiswarm-agent-registry/internal/modes"
 	"github.com/keepdevops/cofiswarm-agent-registry/internal/roster"
 )
 
 type Server struct {
-	store *roster.Store
+	store  *roster.Store
+	health *agenthealth.Breaker
 }
 
 func New(store *roster.Store) *Server { return &Server{store: store} }
+
+// WithHealth attaches the agent-health breaker served at GET /api/agents/health.
+func (s *Server) WithHealth(b *agenthealth.Breaker) *Server { s.health = b; return s }
 
 func cors(w http.ResponseWriter) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
@@ -30,6 +36,7 @@ func (s *Server) Handler() http.Handler {
 		_ = json.NewEncoder(w).Encode(map[string]string{"status": "ok", "engine": "swarm-matrix"})
 	})
 	mux.HandleFunc("/api/agents", s.handleAgents)
+	mux.HandleFunc("/api/agents/health", s.handleAgentHealth)
 	mux.HandleFunc("/api/modes", func(w http.ResponseWriter, _ *http.Request) {
 		cors(w)
 		cur := s.store.ActiveMode()
@@ -101,5 +108,24 @@ func (s *Server) handleModeSub(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(roster.BuildAgentsResponse(s.store, modeName))
 	default:
 		http.Error(w, "GET or PUT", http.StatusMethodNotAllowed)
+	}
+}
+
+// handleAgentHealth serves the per-agent breaker snapshot the UI uses to skip tripped agents.
+func (s *Server) handleAgentHealth(w http.ResponseWriter, r *http.Request) {
+	cors(w)
+	if r.Method != http.MethodGet {
+		http.Error(w, "GET only", http.StatusMethodNotAllowed)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if s.health == nil {
+		log.Printf("agent-registry: /api/agents/health requested but health probing is not wired")
+		w.WriteHeader(http.StatusServiceUnavailable)
+		_ = json.NewEncoder(w).Encode(map[string]string{"error": "agent health probing disabled"})
+		return
+	}
+	if err := json.NewEncoder(w).Encode(s.health.Snapshot()); err != nil {
+		log.Printf("agent-registry: encode agent health: %v", err)
 	}
 }

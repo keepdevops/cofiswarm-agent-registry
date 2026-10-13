@@ -72,7 +72,8 @@ func main() {
 		log.Printf("agent-registry publishing presence to bus via %s", base)
 	}
 
-	srv := &http.Server{Addr: *addr, Handler: httpapi.New(store).Handler()}
+	health, stopHealth := startHealthProbe(store)
+	srv := &http.Server{Addr: *addr, Handler: httpapi.New(store).WithHealth(health).Handler()}
 	go func() {
 		log.Printf("agent-registry listening on %s (%d agents)", *addr, len(store.Agents()))
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
@@ -87,6 +88,7 @@ func main() {
 	<-ctx.Done()
 	log.Printf("agent-registry: shutting down")
 	stopWatch()
+	stopHealth()
 	if pub != nil {
 		pub.Goodbye("agent-registry")
 		pub.GoodbyeMembers(agentMembers(store.Agents()))
