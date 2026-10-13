@@ -35,6 +35,6 @@ make build
 | `$XDG_DATA_HOME/cofiswarm/agent-registry/overrides.json` | mode roster overrides |
 
 Unset, the XDG vars default to `~/.config`, `~/.local/share` and `~/.local/state`.
-The deployed stack points them at `~/cofiswarm/fhs` (`cofiswarm-deploy/scripts/stack-up.sh`);
+The deployed stack points them at `~/cofiswarm/home` (`cofiswarm-deploy/scripts/stack-up.sh`);
 tests point them at `test/standalone/` (`test/scripts/env.sh`).
 
