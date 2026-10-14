@@ -12,7 +12,7 @@
   "flash_attn": true,
   "gpu_layers": 99,
   "max_tokens": 512,
-  "model": "/Users/Shared/llama/models/small/gemma-2-2b-it-Q4_K_M.gguf",
+  "model": "${MATRIX_MODEL_DIR}/small/gemma-2-2b-it-Q4_K_M.gguf",
   "name": "scout",
   "parallel": 3,
   "port": 8087,
