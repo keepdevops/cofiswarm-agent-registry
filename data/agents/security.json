@@ -13,12 +13,12 @@
   "flash_attn": true,
   "gpu_layers": 99,
   "max_tokens": 1024,
-  "model": "${MATRIX_MODEL_DIR}/large/gemma-2-9b-it-Q4_K_M.gguf",
+  "model": "${MATRIX_MODEL_DIR}/medium/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
   "name": "security",
-  "port": 8084,
+  "port": 8085,
   "rag_top_k": 5,
   "read_timeout_secs": 120,
-  "server_group": "gemma9b",
+  "server_group": "llama8b",
   "system_prompt": "You are the Security Specialist. Audit for OWASP Top 10, auth flaws, injection, and data exposure. Output: overall risk score, findings by severity (Critical/High/Medium/Low) each with description, impact, and remediation code.",
   "tags": [
     "review"
